@@ -1,0 +1,10 @@
+{
+  "name": "FokusLab — Game Fokus Otak Santai",
+  "short_name": "FokusLab",
+  "description": "Kumpulan 24 game fokus otak santai untuk mengusir rasa bosan dan kantuk.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5BB7FA",
+  "theme_color": "#2B7BF6"
+}

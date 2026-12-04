@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bg-voxel-sky {
+  background: linear-gradient(135deg, #d8eeff 0%, #eaf4ff 50%, #cde7ff 100%);
+  background-attachment: fixed;
+}
+
+.dark .bg-voxel-sky {
+  background: linear-gradient(135deg, #0d1a33 0%, #12213f 50%, #0f1c36 100%);
+  background-attachment: fixed;
+}
+
+.bg-voxel-grid {
+  background-image: radial-gradient(rgba(74, 65, 58, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.dark .bg-voxel-grid {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes diorama-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -7px, 0) scale(1.012); }
+}
+
+@keyframes diorama-cloud-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, -4px, 0); }
+}
+
+@keyframes diorama-cloud-drift-reverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 5px, 0); }
+}
+
+@keyframes diorama-pop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes diorama-shine {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-20deg); }
+  35%, 100% { transform: translate3d(260%, 0, 0) skewX(-20deg); }
+}
+
+@keyframes diorama-scenery-drift {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-0.8%, -0.6%, 0); }
+}
+
+.diorama-breathe {
+  animation: diorama-breathe 5.6s ease-in-out infinite;
+}
+
+.diorama-cloud-a {
+  animation: diorama-cloud-drift 7.2s ease-in-out infinite;
+}
+
+.diorama-cloud-b {
+  animation: diorama-cloud-drift-reverse 8.4s ease-in-out infinite;
+}
+
+.diorama-card-enter {
+  animation: diorama-pop-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.diorama-scenery-drift {
+  animation: diorama-scenery-drift 22s ease-in-out infinite;
+}
+
+@keyframes hero-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes brush-draw {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes mote-float {
+  0% {
+    transform: translate3d(0, 16px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(24px, -68px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.diorama-cta-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: diorama-shine 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-reveal {
+  animation: hero-reveal 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brush-stroke-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: brush-draw 820ms cubic-bezier(0.22, 1, 0.36, 1) 280ms forwards;
+}
+
+.sun-mote {
+  animation: mote-float var(--mote-dur, 9s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+.scenic-title-shadow {
+  text-shadow: 0 6px 32px rgba(18, 12, 10, 0.46), 0 2px 6px rgba(18, 12, 10, 0.32);
+}
+
+.scenic-copy-shadow {
+  text-shadow: 0 2px 14px rgba(18, 12, 10, 0.52);
+}
+
+.sky-title-shadow {
+  filter: drop-shadow(0 6px 22px rgba(13, 74, 140, 0.28)) drop-shadow(0 2px 4px rgba(13, 74, 140, 0.18));
+}
+
+.dark .sky-title-shadow {
+  filter: drop-shadow(0 6px 28px rgba(4, 10, 28, 0.65)) drop-shadow(0 2px 6px rgba(4, 10, 28, 0.45));
+}
+
+.sky-copy-shadow {
+  text-shadow: 0 2px 14px rgba(12, 68, 130, 0.34), 0 1px 2px rgba(12, 68, 130, 0.22);
+}
+
+.dark .sky-copy-shadow {
+  text-shadow: 0 2px 16px rgba(4, 10, 28, 0.65);
+}
+
+@keyframes sky-wind-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.22;
+  }
+}
+
+.sky-wind-ribbon {
+  animation: sky-wind-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-shake,
+  .diorama-breathe,
+  .diorama-cloud-a,
+  .diorama-cloud-b,
+  .diorama-card-enter,
+  .diorama-scenery-drift,
+  .diorama-cta-shine::after,
+  .hero-reveal,
+  .brush-stroke-draw,
+  .sun-mote,
+  .sky-wind-ribbon {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
