@@ -135,6 +135,18 @@ export function GameShell({
                   </div>
                 </div>
               ))}
+              <button
+                type="button"
+                onClick={onRestart}
+                aria-label="Ulangi permainan"
+                title="Ulangi permainan"
+                className={`inline-flex items-center gap-1 rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 border border-black/10 dark:border-white/20 font-semibold transition-colors cursor-pointer ${
+                  isCompactLandscape ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Ulangi</span>
+              </button>
             </div>
           </div>
         )}
