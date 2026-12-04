@@ -22,7 +22,11 @@ export type GameId =
   | 'mirror'
   | 'echo'
   | 'piano'
-  | 'chain';
+  | 'chain'
+  | 'gradasi'
+  | 'truesalah'
+  | 'simbolhilang'
+  | 'polaangka';
 
 export type DifficultyLevel = 'santai' | 'fokus' | 'ekstrem';
 

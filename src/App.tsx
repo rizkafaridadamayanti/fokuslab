@@ -29,6 +29,10 @@ import { TypingSprintGame } from './games/TypingSprintGame';
 import { WhackTargetGame } from './games/WhackTargetGame';
 import { WordChainGame } from './games/WordChainGame';
 import { WordScrambleGame } from './games/WordScrambleGame';
+import { GradasiGame } from './games/GradasiGame';
+import { TrueFalseGame } from './games/TrueFalseGame';
+import { MissingSymbolGame } from './games/MissingSymbolGame';
+import { NumberSeriesGame } from './games/NumberSeriesGame';
 import { DifficultyLevel, GameId, GamePhase, GameResultPayload } from './types/game';
 import { soundFX } from './utils/sound';
 import { getSavedTheme, saveTheme } from './utils/storage';
@@ -477,6 +481,38 @@ export default function App() {
                     onFinish={handleFinishSession}
                   />
                 )}
+                {activeGame.id === 'gradasi' && (
+                  <GradasiGame
+                    key={`gradasi-${gameRunKey}`}
+                    difficulty={sessionDifficulty}
+                    onHudChange={setHudItems}
+                    onFinish={handleFinishSession}
+                  />
+                )}
+                {activeGame.id === 'truesalah' && (
+                  <TrueFalseGame
+                    key={`truesalah-${gameRunKey}`}
+                    difficulty={sessionDifficulty}
+                    onHudChange={setHudItems}
+                    onFinish={handleFinishSession}
+                  />
+                )}
+                {activeGame.id === 'simbolhilang' && (
+                  <MissingSymbolGame
+                    key={`simbolhilang-${gameRunKey}`}
+                    difficulty={sessionDifficulty}
+                    onHudChange={setHudItems}
+                    onFinish={handleFinishSession}
+                  />
+                )}
+                {activeGame.id === 'polaangka' && (
+                  <NumberSeriesGame
+                    key={`polaangka-${gameRunKey}`}
+                    difficulty={sessionDifficulty}
+                    onHudChange={setHudItems}
+                    onFinish={handleFinishSession}
+                  />
+                )}
               </GameShell>
             </div>
           ) : (
@@ -498,7 +534,7 @@ export default function App() {
           <footer className="border-t border-white/55 dark:border-white/10 px-4 @xl:px-6 lg:px-10 py-3 bg-white/68 dark:bg-[#161522]/70 backdrop-blur-xl shrink-0">
             <div className="flex flex-col @xl:flex-row items-center justify-between gap-1 @xl:gap-3 text-center @xl:text-left text-[11px] @xl:text-xs text-slate-700 dark:text-slate-300">
               <span>FokusLab — Game Santai Penyegar Otak</span>
-              <span>24 Game Seru · 3 Level Kesulitan · Penilaian Fokus Instan</span>
+              <span>20+ Game Seru · 3 Level Kesulitan · Penilaian Fokus Instan</span>
             </div>
           </footer>
         )}

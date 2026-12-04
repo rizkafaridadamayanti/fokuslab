@@ -32,7 +32,7 @@ interface WorldConfig {
   stepLabel: string;
   title: string;
   description: string;
-  gameIds: [GameId, GameId, GameId, GameId, GameId, GameId];
+  gameIds: GameId[];
   accentTextClass: string;
 }
 
@@ -43,7 +43,7 @@ export const DIORAMA_WORLDS: WorldConfig[] = [
     title: 'Pulau Mata Kilat',
     description:
       'Latih sapuan mata, pelacakan bola bergerak, ketepatan waktu, dan refleksmu—ampuh banget buat ngusir kantuk!',
-    gameIds: ['schulte', 'reaction', 'anomaly', 'rhythm', 'track', 'arrow'],
+    gameIds: ['schulte', 'reaction', 'anomaly', 'rhythm', 'track', 'arrow', 'gradasi'],
     accentTextClass: 'text-[#3F63B5] dark:text-[#96B7FA]',
   },
   {
@@ -52,7 +52,7 @@ export const DIORAMA_WORLDS: WorldConfig[] = [
     title: 'Arena Anti Kecoh',
     description:
       'Jangan ketipu jebakan warna, arah, perbandingan nilai, atau aturan kilat! Pacu fokus otak dengan ritme cepat.',
-    gameIds: ['stroop', 'whack', 'math', 'sort', 'compare', 'ruleflip'],
+    gameIds: ['stroop', 'whack', 'math', 'sort', 'compare', 'ruleflip', 'truesalah'],
     accentTextClass: 'text-[#0284C7] dark:text-[#7DD3FC]',
   },
   {
@@ -61,7 +61,7 @@ export const DIORAMA_WORLDS: WorldConfig[] = [
     title: 'Taman Memori Pola',
     description:
       'Tangkap kilasan kotak, posisi angka, pola cermin, simbol berubah, dan rute rahasia sebelum menghilang!',
-    gameIds: ['memory', 'path', 'pairs', 'sequence', 'mirror', 'echo'],
+    gameIds: ['memory', 'path', 'pairs', 'sequence', 'mirror', 'echo', 'simbolhilang'],
     accentTextClass: 'text-[#5C55BD] dark:text-[#B4AEFA]',
   },
   {
@@ -70,7 +70,7 @@ export const DIORAMA_WORLDS: WorldConfig[] = [
     title: 'Studio Kata & Nada',
     description:
       'Segarkan pikiran lewat ketik kilat, sambung kata, tebak melodi tuts, dan tantangan daya ingat beruntun.',
-    gameIds: ['simon', 'scramble', 'nback', 'typing', 'piano', 'chain'],
+    gameIds: ['simon', 'scramble', 'nback', 'typing', 'piano', 'chain', 'polaangka'],
     accentTextClass: 'text-[#327862] dark:text-[#86D3BA]',
   },
 ];
@@ -286,7 +286,7 @@ export function DioramaDeck({
               }`}
               style={{ animationDelay: '130ms' }}
             >
-              Mainkan otakmu sejenak agar pikiran kembali jernih, fokus, dan tidak bosan—lewat 24 mini-game kilat 30–60 detik untuk melatih mata, refleks, memori, dan logikamu.
+              Mainkan otakmu sejenak agar pikiran kembali jernih, fokus, dan tidak bosan—lewat 20+ mini-game kilat 30–60 detik untuk melatih mata, refleks, memori, dan logikamu.
             </p>
 
             {/* Clean Hairline Metrics */}
@@ -303,7 +303,7 @@ export function DioramaDeck({
               </span>
               <span aria-hidden="true" className="opacity-45">·</span>
               <span>
-                <strong className="font-display font-extrabold text-white">24</strong> Game Kilat
+                <strong className="font-display font-extrabold text-white">20+</strong> Game Kilat
               </span>
               <span aria-hidden="true" className="opacity-45">·</span>
               <span>
@@ -393,7 +393,7 @@ export function DioramaDeck({
                         isCompactLandscape ? 'text-[10px] mb-0.5' : 'text-[11px] @xl:text-xs mb-0.5 @xl:mb-1'
                       }`}
                     >
-                      {world.stepLabel} · 6 Game
+                      {world.stepLabel} · {world.gameIds.length} Game
                     </div>
                     <h2
                       className={`font-display font-bold text-[#212029] dark:text-white leading-tight ${

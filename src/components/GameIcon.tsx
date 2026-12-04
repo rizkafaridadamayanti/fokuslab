@@ -3,6 +3,7 @@ import { GameId } from '../types/game';
 import {
   ArrowLeftRight,
   Brain,
+  CheckCheck,
   Compass,
   Eye,
   FlipHorizontal,
@@ -13,10 +14,13 @@ import {
   ListOrdered,
   Music,
   Orbit,
+  Palette,
   Piano,
   Plus,
   Scale,
+  SearchX,
   Shuffle,
+  Sigma,
   SlidersHorizontal,
   Sparkles,
   Split,
@@ -58,6 +62,10 @@ const FALLBACK_ICON_MAP: Record<GameId, typeof Grid3X3> = {
   echo: Sparkles,
   piano: Piano,
   chain: Link2,
+  gradasi: Palette,
+  truesalah: CheckCheck,
+  simbolhilang: SearchX,
+  polaangka: Sigma,
 };
 
 function VoxelSvgIcon({ gameId }: { gameId: GameId }) {
@@ -222,6 +230,42 @@ function VoxelSvgIcon({ gameId }: { gameId: GameId }) {
           <rect x="14" y="34" width="32" height="28" rx="8" fill="#8CD2B9" />
           <rect x="50" y="34" width="32" height="28" rx="8" fill="#48967D" />
           <line x1="38" y1="48" x2="58" y2="48" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'gradasi':
+      return (
+        <svg viewBox="0 0 96 96" className="w-full h-full p-3" aria-hidden="true">
+          <rect x="16" y="16" width="28" height="28" rx="6" fill="#5A7FD1" />
+          <rect x="52" y="16" width="28" height="28" rx="6" fill="#5A7FD1" />
+          <rect x="16" y="52" width="28" height="28" rx="6" fill="#5A7FD1" />
+          <rect x="52" y="52" width="28" height="28" rx="6" fill="#9BB8FA" />
+        </svg>
+      );
+    case 'truesalah':
+      return (
+        <svg viewBox="0 0 96 96" className="w-full h-full p-3" aria-hidden="true">
+          <rect x="12" y="24" width="34" height="48" rx="9" fill="#CFEFE3" />
+          <path d="M20 48 l8 8 l14 -16" stroke="#28967B" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="50" y="24" width="34" height="48" rx="9" fill="#F9DFD4" />
+          <path d="M58 38 l18 18 M76 38 l-18 18" stroke="#D45B43" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'simbolhilang':
+      return (
+        <svg viewBox="0 0 96 96" className="w-full h-full p-3" aria-hidden="true">
+          <rect x="16" y="16" width="24" height="24" rx="6" fill="#A9A2EA" />
+          <rect x="48" y="16" width="24" height="24" rx="6" fill="#D4CBF9" />
+          <rect x="16" y="48" width="24" height="24" rx="6" fill="#D4CBF9" />
+          <rect x="48" y="48" width="24" height="24" rx="6" fill="none" stroke="#6F68CE" strokeWidth="2.5" strokeDasharray="5 4" />
+        </svg>
+      );
+    case 'polaangka':
+      return (
+        <svg viewBox="0 0 96 96" className="w-full h-full p-3" aria-hidden="true">
+          <rect x="14" y="20" width="16" height="16" rx="4" fill="#8CD2B9" />
+          <rect x="34" y="32" width="16" height="16" rx="4" fill="#48967D" />
+          <rect x="54" y="44" width="16" height="16" rx="4" fill="#28967B" />
+          <path d="M68 58 l10 -10 M78 48 l-1 9 M78 48 l-9 1" stroke="#176451" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case 'whack':

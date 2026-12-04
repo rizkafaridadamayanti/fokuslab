@@ -43,7 +43,8 @@ export function getWorldKeyForGame(gameId: GameId | null): WorldKey {
     gameId === 'anomaly' ||
     gameId === 'rhythm' ||
     gameId === 'track' ||
-    gameId === 'arrow'
+    gameId === 'arrow' ||
+    gameId === 'gradasi'
   ) {
     return 'mata';
   }
@@ -53,7 +54,8 @@ export function getWorldKeyForGame(gameId: GameId | null): WorldKey {
     gameId === 'math' ||
     gameId === 'sort' ||
     gameId === 'compare' ||
-    gameId === 'ruleflip'
+    gameId === 'ruleflip' ||
+    gameId === 'truesalah'
   ) {
     return 'kecoh';
   }
@@ -63,7 +65,8 @@ export function getWorldKeyForGame(gameId: GameId | null): WorldKey {
     gameId === 'pairs' ||
     gameId === 'sequence' ||
     gameId === 'mirror' ||
-    gameId === 'echo'
+    gameId === 'echo' ||
+    gameId === 'simbolhilang'
   ) {
     return 'memori';
   }
