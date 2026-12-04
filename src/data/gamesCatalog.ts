@@ -4,7 +4,7 @@ import iconNback from '../assets/images/icon_nback_reflex_1796273541238.jpg';
 import iconMath from '../assets/images/icon_quick_math_1796273541209.jpg';
 import iconSchulte from '../assets/images/icon_schulte_grid_1796273540505.jpg';
 import iconStroop from '../assets/images/icon_stroop_sprint_1796273540626.jpg';
-import { DifficultyConfig, DifficultyLevel, GameMetadata } from '../types/game';
+import { DifficultyConfig, DifficultyLevel, GameId, GameMetadata } from '../types/game';
 
 export const DIFFICULTIES: Record<DifficultyLevel, DifficultyConfig> = {
   santai: {
@@ -511,3 +511,126 @@ export const GAMES_CATALOG: GameMetadata[] = [
     },
   },
 ];
+
+export const GAME_INSTRUCTIONS: Record<GameId, string[]> = {
+  schulte: [
+    'Cari angka 1 di dalam grid.',
+    'Klik angka secara berurutan: 1, 2, 3, dan seterusnya.',
+    'Selesaikan sampai angka terakhir secepat mungkin tanpa salah urutan.',
+  ],
+  stroop: [
+    'Setiap kartu menampilkan kata warna dengan warna tinta yang berbeda.',
+    'Ikuti perintah di layar: pilih WARNA TINTA atau ARTI KATA.',
+    'Jangan terkecoh antara tulisan dan warnanya, jawab secepat mungkin.',
+  ],
+  memory: [
+    'Beberapa kotak akan menyala sebentar.',
+    'Ingat posisi kotak yang menyala.',
+    'Setelah kotak tertutup, klik ulang posisi yang sama tanpa salah.',
+  ],
+  nback: [
+    'Huruf akan muncul satu per satu.',
+    'Tekan tombol Sama jika huruf sekarang sama dengan N langkah sebelumnya.',
+    'Jumlah N mengikuti level (1-Back, 2-Back, atau 3-Back).',
+  ],
+  math: [
+    'Soal hitungan muncul satu per satu.',
+    'Pilih jawaban yang benar secepat mungkin.',
+    'Jawaban benar beruntun membangun kombo poin.',
+  ],
+  anomaly: [
+    'Layar penuh berisi gambar yang hampir kembar.',
+    'Cari satu gambar yang arah atau detailnya berbeda.',
+    'Klik gambar aneh itu secepat mungkin.',
+  ],
+  reaction: [
+    'Tunggu panel berubah menjadi hijau.',
+    'Begitu berubah hijau, klik secepat kilat.',
+    'Jangan klik saat masih merah karena akan dihitung penalti.',
+  ],
+  simon: [
+    'Perhatikan urutan pad yang menyala dan berbunyi.',
+    'Setelah selesai, ulangi urutan yang sama.',
+    'Urutan makin panjang setiap ronde.',
+  ],
+  pairs: [
+    'Klik dua kartu untuk membukanya.',
+    'Ingat posisi simbol yang sudah terlihat.',
+    'Temukan semua pasangan yang sama dengan sedikit mungkin percobaan.',
+  ],
+  scramble: [
+    'Huruf acak dan petunjuk kata akan muncul.',
+    'Susun huruf menjadi kata yang benar sesuai petunjuk.',
+    'Selesaikan sebanyak mungkin sebelum waktu habis.',
+  ],
+  path: [
+    'Blok jalur dari bawah ke atas akan menyala sebentar.',
+    'Ingat urutan jalurnya.',
+    'Tap blok jalur yang sama secara berurutan setelah tertutup.',
+  ],
+  whack: [
+    'Blok hijau muncul di grid secara acak.',
+    'Klik blok hijau secepat mungkin.',
+    'Jangan klik blok merah karena itu jebakan.',
+  ],
+  rhythm: [
+    'Jarum bergerak melintasi zona target.',
+    'Ketuk saat jarum tepat di tengah zona biru.',
+    'Ketukan presisi memberi kombo dan poin lebih besar.',
+  ],
+  sort: [
+    'Aturan pemilahan muncul di bagian atas.',
+    'Geser atau klik kiri atau kanan sesuai aturan.',
+    'Aturan bisa berubah, ikuti aturan yang berlaku saat itu.',
+  ],
+  sequence: [
+    'Angka tersebar di papan dan tampil sebentar.',
+    'Hafal posisi setiap angka.',
+    'Setelah tertutup, ketuk angka berurutan dari 1 sampai terakhir.',
+  ],
+  typing: [
+    'Kata muncul di layar.',
+    'Ketik kata itu dengan benar lalu tekan spasi atau enter.',
+    'Jaga ritme dan kecepatan, hindari salah ketik.',
+  ],
+  track: [
+    'Beberapa bola target akan menyala sebentar.',
+    'Ingat bola targetnya.',
+    'Ikuti pergerakan bola lalu klik target yang benar saat berhenti.',
+  ],
+  arrow: [
+    'Deretan panah muncul dengan satu panah di tengah.',
+    'Abaikan panah pengecoh di kiri dan kanan.',
+    'Klik arah panah yang berada tepat di TENGAH.',
+  ],
+  compare: [
+    'Dua kartu berisi hitungan muncul di kiri dan kanan.',
+    'Hitung nilainya dengan cepat.',
+    'Pilih sisi dengan nilai lebih besar atau lebih kecil sesuai perintah.',
+  ],
+  ruleflip: [
+    'Aturan target ditampilkan di layar (contoh: Bintang Hijau).',
+    'Ketuk tombol hanya saat bentuk dan warna cocok dengan aturan.',
+    'Tahan atau jangan ketuk saat tidak cocok.',
+  ],
+  mirror: [
+    'Papan kiri menampilkan pola kotak.',
+    'Bayangkan pantulan cerminnya ke papan kanan.',
+    'Ketuk kotak di papan kanan yang menjadi cerminan pola kiri.',
+  ],
+  echo: [
+    'Deretan simbol tampil sebentar.',
+    'Hafal semua simbol dan posisinya.',
+    'Setelah berubah, temukan satu simbol baru yang menggantikannya.',
+  ],
+  piano: [
+    'Dengarkan dan lihat urutan tuts yang menyala.',
+    'Setelah selesai, mainkan ulang nada yang sama.',
+    'Urutan melodi makin panjang setiap ronde.',
+  ],
+  chain: [
+    'Kata pertama muncul di layar.',
+    'Pilih kata berikutnya yang berawalan huruf terakhir kata sebelumnya.',
+    'Sambung terus rantai kata sebelum waktu habis.',
+  ],
+};

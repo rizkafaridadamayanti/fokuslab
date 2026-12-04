@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
-import { DIFFICULTIES } from '../data/gamesCatalog';
+import { ArrowLeft, ListChecks, Play, RotateCcw } from 'lucide-react';
+import { DIFFICULTIES, GAME_INSTRUCTIONS } from '../data/gamesCatalog';
 import { DifficultyLevel, GameMetadata, GamePhase, GameResultPayload } from '../types/game';
 import { GameIcon } from './GameIcon';
 
@@ -31,6 +31,8 @@ export function GameShell({
   isCompactLandscape = false,
   children,
 }: GameShellProps) {
+
+  const instructions = GAME_INSTRUCTIONS[game.id] ?? [];
 
   const evaluation = result
     ? (() => {
@@ -163,6 +165,39 @@ export function GameShell({
                   </p>
                 </div>
               </div>
+
+              {instructions.length > 0 && (
+                <div
+                  className={`rounded-2xl bg-white/70 dark:bg-slate-900/45 border border-white/80 dark:border-white/10 ${
+                    isCompactLandscape ? 'p-2.5 mb-2.5' : 'p-3.5 @xl:p-4 mb-4 @xl:mb-5'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200 ${
+                      isCompactLandscape ? 'text-[11px] mb-1.5' : 'text-xs @xl:text-sm mb-2'
+                    }`}
+                  >
+                    <ListChecks className="w-3.5 h-3.5 @xl:w-4 @xl:h-4" />
+                    <span>Cara Bermain</span>
+                  </div>
+                  <ol
+                    className={`list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 ${
+                      isCompactLandscape ? 'text-[11px] leading-tight' : 'text-xs @xl:text-sm leading-relaxed'
+                    }`}
+                  >
+                    {instructions.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                  <p
+                    className={`mt-2 text-slate-500 dark:text-slate-400 ${
+                      isCompactLandscape ? 'text-[10px] leading-tight' : 'text-[11px] @xl:text-xs'
+                    }`}
+                  >
+                    Waktu baru berjalan setelah kamu menekan tombol Main Sekarang.
+                  </p>
+                </div>
+              )}
 
               <div className={isCompactLandscape ? 'mb-2.5' : 'mb-5 @xl:mb-7'}>
                 <div className={`text-[11px] @xl:text-xs font-bold text-slate-500 dark:text-slate-400 ${isCompactLandscape ? 'mb-1.5' : 'mb-2.5 @xl:mb-3'}`}>
